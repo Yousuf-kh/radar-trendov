@@ -82,6 +82,9 @@ function embed(u){
 const vids=t=>{const s=new Set();return[...arr(t.videos),...arr(t.creators).map(c=>({url:c.url,author:c.name,title:c.note}))].filter(v=>{const e=embed(v.url);if(!e||s.has(e.src))return false;s.add(e.src);v.e=e;return true})};
 const fig=v=>`<figure class="vid ${v.e.k}"><div class="fr" data-src="${esc(v.e.src)}"><span>Загружаю видео…</span></div><figcaption>${v.views?`<span class="num">${esc(v.views)}</span>`:''}<strong>${esc(v.title)}</strong><span class="soft">${link(v.url,(v.author?v.author+', ':'')+'открыть в '+v.e.n)}</span></figcaption></figure>`;
 const rowOf=(t,k)=>{const l=vids(t).filter(v=>!k||v.e.k===k);return l.length?`<div class="row pad">${l.map(fig).join('')}</div>`:''};
+/* Порядок ленты: по самому просматриваемому видео; лайк считаем примерно за 10 просмотров */
+const size=v=>{const m=String(v.views||'').replace(',','.').match(/([\d.]+)\s*(млрд|млн|тыс)?/);return m?m[1]*({млрд:1e9,млн:1e6,тыс:1e3}[m[2]]||1)*(/лайк/.test(v.views)?10:1):0};
+const heat=(t,k)=>Math.max(-1,...vids(t).filter(v=>!k||v.e.k===k).map(size));
 const live=()=>arr(data?.trends).filter(t=>t.active!==false).sort((a,b)=>(a.rank??99)-(b.rank??99));
 
 /* Плееры подгружаются, только когда до них долистали */
@@ -129,7 +132,7 @@ function render(){
   if(tab==='log'){mount(logView());return}
   const l=tab==='plan'?data.trends.filter(t=>mine.marks[t.id]):live();
   const k=['instagram','tiktok','x'].includes(tab)?tab:'';
-  l.sort((a,b)=>!!vids(b).length-!!vids(a).length);
+  l.sort((a,b)=>heat(b,k)-heat(a,k));
   mount(l.map(t=>trend(t,k)).join('')||`<p class="empty" style="margin:16px">${tab==='plan'?'План пуст. Откройте тренд и нажмите «Добавить в план».':'Здесь пока нет видео.'}</p>`);
 }
 const go=h=>{if(location.hash.slice(1)===h)render();else location.hash=h};

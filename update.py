@@ -25,6 +25,7 @@ if bad or len(trends) < 3 or not status or not status.get('lastScan'):
 trends.sort(key=lambda t: t.get('rank', 99))
 scans.sort(key=lambda s: str(s.get('at')), reverse=True)
 status.pop('id')
+scans = [{k: s[k] for k in ('id', 'at', 'text') if k in s} for s in scans]
 with open('trends.json.tmp', 'w', encoding='utf8') as f:
     json.dump({'meta': status, 'scans': scans[:20], 'trends': trends}, f, ensure_ascii=False, indent=1)
 os.replace('trends.json.tmp', 'trends.json')

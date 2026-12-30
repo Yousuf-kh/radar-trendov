@@ -48,6 +48,16 @@ input,textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);bo
 .prompt{background:var(--panel);border-radius:10px;padding:18px;margin-block:8px 22px}
 .prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 Inter,sans-serif;margin:10px 0 16px;max-width:78ch;max-height:240px;overflow:auto}
 .acts{display:flex;flex-wrap:wrap;gap:10px;padding-block:14px}
+.net{display:flex;gap:18px;padding-block:6px 0}.net button{padding:0;color:var(--soft)}.net button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:8px}
+a.btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,44vw),1fr));gap:22px 14px;padding-block:20px}@media(min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+.tile{padding:0;text-align:left;display:grid;gap:4px;align-content:start}.tile .poster{margin-bottom:6px}
+.poster{position:relative;display:flex;align-items:flex-end;aspect-ratio:9/16;border-radius:12px;overflow:hidden;padding:16px}
+.poster img,.poster video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster img+b{text-shadow:0 1px 14px #000c}.poster b{position:relative;font:700 clamp(22px,2.6vw,30px)/1.08 "Inter Tight",Inter,sans-serif;color:#fff;overflow-wrap:break-word}
+.offer{display:grid;gap:26px;padding-bottom:26px}.poster.big{max-width:340px;width:100%}.poster.big b{font-size:40px}.offer h3{font-size:21px;margin:22px 0 10px}
+@media(min-width:800px){.offer{grid-template-columns:340px minmax(0,1fr);gap:52px}}
+.scenes{list-style:none;padding:0;gap:0}.scenes li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.scenes span{display:block}
 .log div{padding:12px 0;border-top:1px solid var(--line)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -63,8 +73,9 @@ const $=i=>document.getElementById(i),app=$('app');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arr=v=>Array.isArray(v)?v:[];
 const link=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||u)}</a>`:esc(t||'');
-const TABS=[['now','Всё'],['instagram','Instagram'],['tiktok','TikTok'],['x','X'],['reels','Мои рилсы'],['plan','Мой план'],['log','Как отслеживаю']];
-let data=null,fail='',last='now';
+const TABS=[['now','Тренды'],['liked','Понравилось'],['reels','Мои рилсы'],['log','Как отслеживаю']];
+const NET=[['now','Все'],['instagram','Instagram'],['tiktok','TikTok'],['x','X']],REPO='Yousuf-kh/radar-trendov',OWNER='yousuf-kh';
+let data=null,offers=[],issues=[],fail='',last='now';
 const KEY='radar-local',mine={reels:{},marks:{}};
 try{Object.assign(mine,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine));return true}catch(e){return false}};
@@ -98,63 +109,77 @@ addEventListener('message',e=>{
 });
 const mount=h=>{app.innerHTML=h;app.querySelectorAll('.fr').forEach(f=>io.observe(f))};
 
-const trend=(t,k)=>{const r=rowOf(t,k);if(k&&!r)return'';return`<section class="trend"><div class="head pad"><div><span class="tag"><b>${esc(t.status)}</b> · ${esc(t.difficulty)}${mine.marks[t.id]?' · '+(mine.marks[t.id]==='done'?'снято':'в плане'):''}</span><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p></div><button class="btn red" data-go="t-${esc(t.id)}">Почему залетело и промпт</button></div>${r}</section>`};
-const ask=r=>`Я увидел рилс и хочу сделать свою версию для Instagram-блога об IT, не копию.
-Ссылка: ${r.url||'нет'}
-Что в видео: ${r.note||'описания нет, сначала спроси меня'}
-Найди в интернете, что это за тренд, почему он набирает просмотры и кто его снимает. Не выдумывай имена и цифры. Предложи мою версию с поворотом про Узбекистан или учёбу и сделай из неё готовое вертикальное видео 1080×1920, чтобы мне не пришлось снимать на камеру. Сначала покажи сценарий и один кадр.`;
+const trend=(t,k)=>{const r=rowOf(t,k);if(k&&!r)return'';return`<section class="trend"><div class="head pad"><div><span class="tag"><b>${esc(t.status)}</b> · ${esc(t.difficulty)}</span><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p></div><button class="btn red" data-go="t-${esc(t.id)}">Почему залетело и промпт</button></div>${r}</section>`};
+/* Отправка идёт через GitHub: открывается готовая заявка, владелец нажимает Create */
+const issueUrl=(t,b)=>`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(t)}&body=${encodeURIComponent(b)}`;
+const likeIssue=r=>issueUrl('Понравилось: '+(r.note||'видео').slice(0,60),`${r.url}\n\n${r.note||''}`);
+const same=(a,b)=>{const x=embed(a),y=embed(b);return x&&y?x.src===y.src:a===b};
+const likes=()=>{const l=issues.filter(i=>/^Понравилось/.test(i.title)).map(i=>({n:i.number,url:(i.body||'').match(/https:\/\/\S+/)?.[0]||'',note:(i.body||'').replace(/https:\/\/\S+/,'').trim(),addedAt:i.created_at}));
+  for(const[id,r]of Object.entries(mine.reels))if(!l.some(x=>x.url&&same(x.url,r.url)))l.push({...r,id});return l.sort((a,b)=>String(b.addedAt).localeCompare(String(a.addedAt)))};
+const asked=o=>issues.some(i=>i.title.startsWith('Создать видео: '+o.id));
+const ST={idea:'Идея',making:'Делаю видео',ready:'Видео готово',error:'Не получилось'};
+const status=o=>o.video?'ready':o.status==='making'||o.status==='error'?o.status:asked(o)?'queue':'idea';
+const stText=o=>({queue:'В очереди'})[status(o)]||ST[status(o)];
 const box=(h,t)=>`<div class="prompt"><h3>${h}</h3><pre id="ptext">${esc(t)}</pre><button class="btn red" data-copy>Скопировать</button></div>`;
 const back='<div class="acts pad"><button class="btn two" data-back>Назад</button></div>';
 
 function detail(t){
-  const m=mine.marks[t.id];
   return back+`<div class="head pad"><div><span class="tag"><b>${esc(t.status)}</b> · ${esc(t.platform)}${t.updatedAt?' · проверено '+esc(ago(t.updatedAt)):''}</span><h2>${esc(t.title)}</h2><p>${esc(t.summary)}</p></div></div>${rowOf(t)}
   <div class="pad"><div class="cols"><div><h3>Почему залетело</h3><ul>${arr(t.why).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Ваша версия</h3><p>${esc(t.idea)}</p><p class="soft" style="margin-top:10px">${esc([t.difficulty,t.need].filter(Boolean).join(' · '))}</p></div>
   <div><h3>Первая фраза</h3><p class="hook">«${esc(t.hook)}»</p></div><div><h3>Кадры</h3><ol>${arr(t.shots).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>
-  ${box('Готовый промпт',t.prompt)}
-  <div class="acts"><button class="btn ${m==='plan'?'':'two'}" data-mark="plan" data-id="${esc(t.id)}">${m==='plan'?'В плане, убрать':'Добавить в план'}</button><button class="btn ${m==='done'?'':'two'}" data-mark="done" data-id="${esc(t.id)}">${m==='done'?'Снято, отменить':'Уже сделал'}</button></div>
+  ${offers.some(o=>o.trend===t.id)?`<div class="acts">${offers.filter(o=>o.trend===t.id).map(o=>`<button class="btn red" data-go="v-${esc(o.id)}">Идея видео: ${esc(o.title)}</button>`).join('')}</div>`:''}${box('Готовый промпт',t.prompt)}
   <div class="cols"><div><h3>Кто снимает</h3><ul>${arr(t.creators).map(c=>`<li>${link(c.url,c.name)}${c.note?', '+esc(c.note):''}</li>`).join('')}</ul></div><div><h3>Подпись к посту</h3><p>${esc(t.caption)}</p></div><div><h3>Источники</h3><ul>${arr(t.sources).map(s=>`<li>${link(s.url,s.title)}</li>`).join('')}</ul></div></div></div>`;
 }
-function reelsView(){
-  const l=Object.entries(mine.reels).sort((a,b)=>String(b[1].addedAt).localeCompare(String(a[1].addedAt)));
-  return`<div class="pad"><h2 style="font-size:32px;padding-top:12px">Мои рилсы</h2><form id="rf"><label for="rurl">Ссылка на видео<input id="rurl" type="url" inputmode="url" autocomplete="off" placeholder="https://www.instagram.com/reel/…"></label><label for="rnote">Что понравилось в видео<textarea id="rnote" placeholder="Например: предмет разбирается на детали под голос за кадром"></textarea></label><div><button class="btn red">Добавить</button></div><p class="soft" id="rmsg" role="status">Подходят ссылки Instagram, TikTok, X и YouTube. Список хранится только в этом браузере.</p></form></div>
-  ${l.map(([id,r])=>{const e=embed(r.url);return`<section class="trend"><div class="head pad"><div><h2 style="font-size:24px">${esc(r.note||'Без описания')}</h2><p class="soft">${esc(ago(r.addedAt))}</p></div></div>${e?`<div class="row pad">${fig({url:r.url,e,title:''})}</div>`:`<p class="pad" style="padding-top:12px">${link(r.url,'Открыть видео')}</p>`}<div class="acts pad"><button class="btn red" data-ask="${esc(id)}">Скопировать запрос для Claude</button><button class="btn two" data-del="${esc(id)}">Удалить</button></div></section>`}).join('')}`;
+const bigH=(t,p)=>`<div class="pad"><h2 style="font-size:32px;padding-top:12px">${t}</h2><p style="margin-top:8px;max-width:62ch">${p}</p></div>`;
+function likedView(){
+  return bigH('Понравилось','Скопируйте ссылку в Instagram и вставьте сюда. Claude посмотрит ролик и придумает вашу версию во вкладке «Мои рилсы».')+`<div class="pad"><form id="rf"><label for="rurl">Ссылка на видео<input id="rurl" type="url" inputmode="url" autocomplete="off" placeholder="https://www.instagram.com/reel/…"></label><label for="rnote">Что понравилось, если хотите уточнить<textarea id="rnote" placeholder="Например: как предмет разбирается на детали"></textarea></label><div><button class="btn red">Добавить</button></div><p class="soft" id="rmsg" role="status">Подходят ссылки Instagram, TikTok, X и YouTube.</p></form></div>
+  ${likes().map(r=>{const e=embed(r.url),of=offers.find(o=>r.n&&String(o.liked)===String(r.n));return`<section class="trend"><div class="head pad"><div><span class="tag"><b>${of?'Идея готова':r.n?'Отправлено Claude':'Ещё не отправлено'}</b> · ${esc(ago(r.addedAt))}</span><h2 style="font-size:24px">${esc(r.note||'Без описания')}</h2></div>${of?`<button class="btn red" data-go="v-${esc(of.id)}">Посмотреть идею</button>`:r.n?'':`<a class="btn red" target="_blank" rel="noopener" href="${esc(likeIssue(r))}">Отправить Claude</a>`}</div>${e?`<div class="row pad">${fig({url:r.url,e,title:''})}</div>`:`<p class="pad" style="padding-top:12px">${link(r.url,'Открыть видео')}</p>`}${r.n?'':`<div class="acts pad"><button class="btn two" data-del="${esc(r.id)}">Удалить</button></div>`}</section>`}).join('')}`;
+}
+const poster=o=>o.video?`<video src="${esc(o.video)}" playsinline muted loop autoplay></video>`:`${o.image?`<img src="${esc(o.image)}" alt="" loading="lazy">`:''}<b>${esc(o.title)}</b>`;
+const offersView=()=>bigH('Мои рилсы','Готовые идеи под ваш блог. Нажмите на любую: внутри сценарий по секундам и кнопка, чтобы создать видео.')+`<div class="grid pad">${offers.map(o=>`<button class="tile" data-go="v-${esc(o.id)}"><span class="poster" style="background:${/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#26323a'}">${poster(o)}</span>${o.video?`<strong>${esc(o.title)}</strong>`:''}<span class="soft">${esc(stText(o))} · ${esc(o.length)}</span></button>`).join('')||'<p class="empty">Идеи появятся после ближайшей проверки.</p>'}</div>`;
+function offerView(o){
+  const s=status(o),t=arr(data?.trends).find(x=>x.id===o.trend),like=likes().find(r=>r.n&&String(r.n)===String(o.liked));
+  const act={idea:`<a class="btn red" target="_blank" rel="noopener" href="${esc(issueUrl('Создать видео: '+o.id,`Сделай видео «${o.title}».\n\nПожелания: `))}">Создать видео</a><p class="soft">Откроется GitHub с готовой заявкой. Нажмите там зелёную кнопку Create.</p>`,queue:'<p>Заявка принята. Видео появится на этой странице, когда будет готово.</p>',making:'<p>Видео сейчас делается и появится на этой странице.</p>',ready:`<a class="btn red" href="${esc(o.video)}" download>Скачать видео</a>`,error:`<p>${esc(o.error||'Видео не получилось сделать.')}</p>`}[s];
+  return back+`<div class="offer pad"><div class="poster big" style="background:${/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#26323a'}">${o.video?`<video src="${esc(o.video)}" controls playsinline></video>`:poster(o)}</div><div><span class="tag"><b>${esc(stText(o))}</b> · ${esc(o.length)}</span><h2 style="font-size:clamp(30px,5vw,46px)">${esc(o.title)}</h2><p style="margin-top:12px;max-width:60ch">${esc(o.pitch)}</p><div class="acts" style="flex-direction:column;align-items:flex-start">${act}</div>
+  <h3>Что будет в видео</h3><ol class="scenes">${arr(o.scenes).map(x=>`<li><b>${esc(x.time)}</b><div>${esc(x.what)}<span class="soft">Титр: «${esc(x.text)}»</span></div></li>`).join('')}</ol>
+  <h3>Почему может залететь</h3><p>${esc(o.why)}</p><h3>Звук</h3><p>${esc(o.sound)}</p><h3>Подпись к посту</h3><p id="ptext">${esc(o.caption)}</p><div class="acts"><button class="btn two" data-copy>Скопировать подпись</button></div></div></div>
+  ${like&&embed(like.url)?`<div class="trend"><div class="pad"><h3>Видео, которое вам понравилось</h3></div><div class="row pad">${fig({url:like.url,e:embed(like.url),title:''})}</div></div>`:t&&vids(t).length?`<div class="trend"><div class="pad"><h3>На что похоже</h3></div>${rowOf(t)}</div>`:''}`;
 }
 const logView=()=>`<div class="pad"><h2 style="font-size:32px;padding-top:12px">Как отслеживаю</h2><p style="margin-top:8px;max-width:62ch">${esc(data?.meta?.note)}</p><div class="cols"><div class="log"><h3>Источники</h3>${arr(data?.meta?.sources).map(s=>`<div><strong>${link(s.url,s.title)}</strong><br><span class="soft">${esc(s.what)}</span></div>`).join('')}</div><div class="log"><h3>Последние проверки</h3>${arr(data?.scans).map(s=>`<div><strong>${esc(new Date(s.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}</strong><br><span class="soft">${esc(s.text)}</span></div>`).join('')}</div></div></div>`;
 
 function render(){
-  const h=location.hash.slice(1)||'now',m=h.match(/^t-(.+)$/),tab=m?null:TABS.some(x=>x[0]===h)?h:'now';if(tab)last=tab;
-  $('tabs').innerHTML=TABS.map(([k,n])=>`<button data-go="${k}" aria-current="${k===(tab||last)}">${n}</button>`).join('');
+  const h=location.hash.slice(1)||'now',m=h.match(/^([tv])-(.+)$/),net=['instagram','tiktok','x'].includes(h)?h:'',tab=m?null:TABS.some(x=>x[0]===h)?h:'now';if(tab)last=net||tab;const cur=tab||(m[1]==='v'?'reels':'now');
+  $('tabs').innerHTML=TABS.map(([k,n])=>`<button data-go="${k}" aria-current="${k===cur}">${n}</button>`).join('');
   $('when').textContent=fail||(data?'Обновлено '+ago(data.meta?.lastScan):'Загружаю…');
-  if(tab==='reels'){mount(reelsView());return}
+  if(tab==='liked'){mount(likedView());return}if(tab==='reels'){mount(offersView());return}if(m?.[1]==='v'){const o=offers.find(x=>x.id===m[2]);mount(o?offerView(o):back+`<p class="pad">${data?'Этой идеи больше нет.':'Загружаю…'}</p>`);return}
   if(!data){mount(`<p class="empty" style="margin:16px">${esc(fail||'Загружаю тренды…')}</p>`);return}
-  if(m){const t=data.trends.find(x=>x.id===m[1]);mount(t?detail(t):back+'<p class="pad">Этого тренда больше нет в ленте.</p>');return}
+  if(m){const t=data.trends.find(x=>x.id===m[2]);mount(t?detail(t):back+'<p class="pad">Этого тренда больше нет в ленте.</p>');return}
   if(tab==='log'){mount(logView());return}
-  const l=tab==='plan'?data.trends.filter(t=>mine.marks[t.id]):live();
-  const k=['instagram','tiktok','x'].includes(tab)?tab:'';
-  l.sort((a,b)=>heat(b,k)-heat(a,k));
-  mount(l.map(t=>trend(t,k)).join('')||`<p class="empty" style="margin:16px">${tab==='plan'?'План пуст. Откройте тренд и нажмите «Добавить в план».':'Здесь пока нет видео.'}</p>`);
+  const l=live().sort((a,b)=>heat(b,net)-heat(a,net));
+  mount(`<div class="net pad">${NET.map(([k,n])=>`<button data-go="${k}" aria-pressed="${k===(net||'now')}">${n}</button>`).join('')}</div>`+(l.map(t=>trend(t,net)).join('')||'<p class="empty" style="margin:16px">Здесь пока нет видео.</p>'));
 }
 const go=h=>{if(location.hash.slice(1)===h)render();else location.hash=h};
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 const copy=async(b,t)=>{try{await navigator.clipboard.writeText(t);b.textContent='Скопировано'}catch(e){b.textContent='Не вышло, выделите текст вручную'}};
 document.addEventListener('submit',e=>{
   if(e.target.id!=='rf')return;e.preventDefault();const url=$('rurl').value.trim(),note=$('rnote').value.trim();
-  if(!url&&!note){$('rmsg').textContent='Нужна ссылка или описание.';return}
+  if(!/^https:\/\//.test(url)){$('rmsg').textContent='Вставьте ссылку на видео целиком, она начинается с https.';return}
   mine.reels['r'+Date.now().toString(36)]={url,note,addedAt:new Date().toISOString()};
   if(save())render();else $('rmsg').textContent='Браузер не дал сохранить. Проверьте, что вы не в режиме инкогнито.';
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.go)go(d.go);else if('back'in d)go(last);else if('copy'in d)copy(b,$('ptext').textContent);
-  else if(d.ask)copy(b,ask(mine.reels[d.ask]));
-  else if(d.mark){if(mine.marks[d.id]===d.mark)delete mine.marks[d.id];else mine.marks[d.id]=d.mark;save();for(const x of document.querySelectorAll('[data-mark]')){const on=mine.marks[d.id]===x.dataset.mark;x.classList.toggle('two',!on);x.textContent=x.dataset.mark==='plan'?(on?'В плане, убрать':'Добавить в план'):(on?'Снято, отменить':'Уже сделал')}}
   else if(d.del){if(!b._s){b._s=1;b.textContent='Точно удалить?';return}delete mine.reels[d.del];save();render()}
 });
-/* старый формат отметок: {state} → строка */
-for(const k in mine.marks)if(mine.marks[k]?.state)mine.marks[k]=mine.marks[k].state;
 render();
-fetch('trends.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;render()}).catch(()=>{fail='Данные не загрузились. Обновите страницу.';render()});
+const getJ=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([getJ('trends.json'),getJ('offers.json').catch(()=>[])]).then(([d,o])=>{data=d;offers=arr(o);render()}).catch(()=>{fail='Данные не загрузились. Обновите страницу.';render()});
+/* Заявки владельца: общие для телефона и компьютера */
+const useIssues=l=>{const n=arr(l).filter(i=>i.user?.login?.toLowerCase()===OWNER&&!i.pull_request).map(({number,title,body,created_at,user})=>({number,title,body,created_at,user:{login:user.login}}));if(JSON.stringify(n)===JSON.stringify(issues))return;issues=n;try{localStorage.setItem('radar-issues',JSON.stringify(n))}catch(e){}if(document.activeElement?.closest?.('form'))return;if(/^#(liked|reels|v-)/.test(location.hash))render()};
+try{useIssues(JSON.parse(localStorage.getItem('radar-issues')||'[]'))}catch(e){}
+const sync=()=>getJ(`https://api.github.com/repos/${REPO}/issues?state=all&creator=Yousuf-kh&per_page=100`).then(useIssues).catch(()=>{});
+sync();addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(sync,1500)});
 }
 </script>
 </body>

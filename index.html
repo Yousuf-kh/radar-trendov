@@ -27,7 +27,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stro
 nav button[aria-current=true]{color:var(--ink);font-weight:600}nav button[aria-current=true] svg{stroke:var(--red)}
 main{padding-block:8px calc(90px + env(safe-area-inset-bottom,0px))}
 .on-feed header{display:none}.on-feed main{padding:0}.on-feed{overflow:hidden}
-.net{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;justify-content:center;gap:22px;height:calc(50px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+.net{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;justify-content:center;gap:clamp(12px,4.200vw,24px);height:calc(50px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 .net button{padding:0 2px;color:var(--soft);font-weight:500}.net button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px var(--red)}
 .feed{position:fixed;top:calc(50px + env(safe-area-inset-top,0px));bottom:calc(60px + env(safe-area-inset-bottom,0px));left:0;right:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
 .feed::-webkit-scrollbar{display:none}
@@ -94,8 +94,8 @@ const $=i=>document.getElementById(i),app=$('app');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arr=v=>Array.isArray(v)?v:[];
 const link=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||u)}</a>`:esc(t||'');
-const TABS=[['now','Тренды'],['liked','Понравилось'],['reels','Мои рилсы'],['log','Источники']];
-const NET=[['now','Все'],['instagram','Instagram'],['tiktok','TikTok'],['x','X']],REPO='Yousuf-kh/radar-trendov',OWNER='yousuf-kh';
+const TABS=[['clients','Тренды'],['liked','Понравилось'],['reels','Мои рилсы'],['log','Источники']];
+const NET=[['clients','Клиенты'],['now','Все'],['instagram','Instagram'],['tiktok','TikTok'],['x','X']],REPO='Yousuf-kh/radar-trendov',OWNER='yousuf-kh';
 let data=null,offers=[],issues=[],fail='',last='now';
 const KEY='radar-local',mine={reels:{},marks:{}};
 try{Object.assign(mine,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -139,7 +139,7 @@ const same=(a,b)=>{const x=embed(a),y=embed(b);return x&&y?x.src===y.src:a===b};
 const likes=()=>{const l=issues.filter(i=>/^Понравилось/.test(i.title)).map(i=>({n:i.number,url:(i.body||'').match(/https:\/\/\S+/)?.[0]||'',note:(i.body||'').replace(/https:\/\/\S+/,'').trim(),addedAt:i.created_at}));
   for(const[id,r]of Object.entries(mine.reels))if(!l.some(x=>x.url&&same(x.url,r.url)))l.push({...r,id});return l.sort((a,b)=>String(b.addedAt).localeCompare(String(a.addedAt)))};
 const asked=o=>issues.some(i=>i.title.startsWith('Создать видео: '+o.id));
-const I={now:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',liked:'<path d="M12 20s-7.5-4.6-9-9.2C2 7.300 4.300 4.500 7.300 4.500c2 0 3.600 1 4.700 2.700 1.100-1.700 2.700-2.700 4.700-2.700 3 0 5.300 2.800 4.300 6.300C19.500 15.400 12 20 12 20z"/>',reels:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.500l6 3.500-6 3.500z"/>',log:'<circle cx="11" cy="11" r="7"/><path d="M20.500 20.500L16 16"/>',next:'<path d="M12 4v15M5.500 12.500L12 19l6.500-6.500"/>'};
+const I={clients:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',liked:'<path d="M12 20s-7.5-4.6-9-9.2C2 7.300 4.300 4.500 7.300 4.500c2 0 3.600 1 4.700 2.700 1.100-1.700 2.700-2.700 4.700-2.700 3 0 5.300 2.800 4.300 6.300C19.500 15.400 12 20 12 20z"/>',reels:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.500l6 3.500-6 3.500z"/>',log:'<circle cx="11" cy="11" r="7"/><path d="M20.500 20.500L16 16"/>',next:'<path d="M12 4v15M5.500 12.500L12 19l6.500-6.500"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const ST={idea:'Идея',making:'Делаю видео',ready:'Видео готово',error:'Не получилось'};
 const status=o=>o.video?'ready':o.status==='making'||o.status==='error'?o.status:asked(o)?'queue':'idea';
@@ -178,7 +178,7 @@ const player=e=>e.k==='tiktok'?e.src.replace(/\?.*/,'')+'?autoplay=1&muted=1&loo
   :e.k==='youtube'?e.src+'&enablejsapi=1&playsinline=1&loop=1':e.src;
 const liked=u=>likes().some(r=>r.url&&same(r.url,u));
 function feed(net){
-  const l=[];for(const t of live())for(const v of vids(t))if(!net||v.e.k===net)l.push({t,v});
+  const l=[];for(const t of live())for(const v of vids(t))if(!net||(net==='clients'?t.goal==='clients':v.e.k===net))l.push({t,v});
   l.sort((a,b)=>size(b.v)-size(a.v));
   const key=net||'now',at=Math.min(pos[key]||0,l.length-1);F=null;
   app.innerHTML=`<div class="net">${NET.map(([k,n])=>`<button data-go="${k}" aria-pressed="${k===key}">${n}</button>`).join('')}</div><div class="feed" tabindex="0" aria-label="Лента видео">${l.map(({t,v},i)=>{const o=offers.find(x=>x.trend===t.id);return`<section class="slide" data-i="${i}"><div class="stage"><div class="play ${v.e.k}">Загружаю видео…</div></div><div class="info"><div class="top">${v.views?`<span class="num">${esc(v.views)}</span>`:''}${link(v.url,v.author||v.e.n)}</div><p>${esc(v.title)}</p><div class="bar"><button class="heart" data-like="${i}" aria-pressed="${liked(v.url)}" aria-label="Нравится">${svg('liked')}</button><button class="wide" data-go="t-${esc(t.id)}">Почему?</button>${o?`<button class="wide" data-go="v-${esc(o.id)}">Моя идея</button>`:''}<button data-next aria-label="Следующее видео">${svg('next')}</button></div></div></section>`}).join('')||'<p class="empty" style="margin:16px">Здесь пока нет видео.</p>'}</div>`;
@@ -218,7 +218,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&F&&F.cur>=
 
 function render(){
   F=null;
-  const h=location.hash.slice(1)||'now',m=h.match(/^([tv])-(.+)$/),net=['instagram','tiktok','x'].includes(h)?h:'',tab=m?null:TABS.some(x=>x[0]===h)?h:'now';if(tab)last=net||tab;const cur=tab||(m[1]==='v'?'reels':'now');
+  const h=location.hash.slice(1)||'clients',m=h.match(/^([tv])-(.+)$/),net=['clients','instagram','tiktok','x'].includes(h)?h:'',tab=m?null:TABS.some(x=>x[0]===h)&&h!=='clients'?h:'now';if(tab)last=net||tab;const cur=(tab||(m[1]==='v'?'reels':'now')).replace(/^now$/,'clients');
   $('tabs').innerHTML=TABS.map(([k,n])=>`<button data-go="${k}" aria-current="${k===cur}">${svg(k)}${n}</button>`).join('');
   document.body.classList.toggle('on-feed',tab==='now'&&!!data);
   $('when').textContent=fail||(data?'Обновлено '+ago(data.meta?.lastScan):'Загружаю…');

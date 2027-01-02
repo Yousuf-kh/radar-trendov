@@ -1,5 +1,292 @@
 [
  {
+  "id": "oqshom-jet",
+  "title": "Частный самолёт в телефоне",
+  "trend": "studio-showcase",
+  "color": "#4b0f20",
+  "image": "img/jet.jpg",
+  "length": "18 секунд",
+  "status": "idea",
+  "projectReady": true,
+  "build": "Проект уже готов: сайт Oqshom Jet. Прокрутка облетает самолёт над закатными облаками, проходит через окно и ведёт по четырём комнатам, цвет кожи меняется одним нажатием. Осталось снять с него видео.",
+  "pitch": "Зритель думает, что это реклама самолёта, а потом видит палец, который листает обычный сайт.",
+  "why": "Студии, которые просто показывают красивый сайт, собирают до 4,5 млн просмотров. Продаёт он не самолёты, а вас: после такого хочется сайт для своего отеля, салона или ресторана.",
+  "scenes": [
+   {
+    "time": "0–2 с",
+    "what": "Самолёт над закатными облаками, сначала похоже на кино",
+    "text": "Bu reklama emas"
+   },
+   {
+    "time": "2–5 с",
+    "what": "Картинка уменьшается и оказывается сайтом на телефоне",
+    "text": "Bu oddiy sayt"
+   },
+   {
+    "time": "5–12 с",
+    "what": "Пролёт через окно, гостиная, столовая, кинозал",
+    "text": "Shunchaki pastga suring"
+   },
+   {
+    "time": "12–15 с",
+    "what": "Кресла меняют цвет по нажатию",
+    "text": "Rangini o‘zingiz tanlang"
+   },
+   {
+    "time": "15–18 с",
+    "what": "Самолёт уходит в закат, внизу подпись «konsept»",
+    "text": "«САЙТ» yoki «УРОК» deb yozing"
+   }
+  ],
+  "sound": "Тихий гул салона, мягкий бит, щелчок на каждую смену цвета",
+  "caption": "Bu reklama emas, bu sayt. Pastga surasiz va samolyot ichiga kirasiz.\n\nBu mening konseptim, kompaniya o‘ylab topilgan.\n\nShunday sayt kerakmi? Izohga «САЙТ» deb yozing.\nO‘zingiz o‘rganmoqchimisiz? «УРОК» deb yozing.\n\n#toshkent #sayt #3d #dizayn #it",
+  "video": "",
+  "createdAt": "2027-01-02T18:30:00Z",
+  "liked": "",
+  "order": 1
+ },
+ {
+  "id": "gilam-yuvish",
+  "title": "Сайт, который моет ковёр",
+  "trend": "one-trade-site",
+  "color": "#176b72",
+  "image": "img/carpet.svg",
+  "length": "18 секунд",
+  "status": "idea",
+  "projectReady": false,
+  "build": "Сайт вымышленной мастерской по стирке ковров. Прокручиваешь, по пыльному ковру идёт волна пены, за ней проступает яркий узор. Внизу расчёт цены по длине и ширине.",
+  "pitch": "Стирка ковров знакома каждой семье в Узбекистане, а такого сайта для неё никто не ждёт.",
+  "why": "Сайты под одну профессию приводят заказы: у ролика про сайт для строителей 18,7 тыс. лайков. Из этой идеи выйдет серия: автомойка, пекарня, ремонт.",
+  "scenes": [
+   {
+    "time": "0–3 с",
+    "what": "Серый пыльный ковёр на весь экран",
+    "text": "Gilam yuvish uchun sayt"
+   },
+   {
+    "time": "3–10 с",
+    "what": "Палец листает, волна пены открывает узор",
+    "text": "Suring va toza bo‘ladi"
+   },
+   {
+    "time": "10–14 с",
+    "what": "Ползунки длины и ширины, цена меняется",
+    "text": "Narxi darrov chiqadi"
+   },
+   {
+    "time": "14–18 с",
+    "what": "Чистый ковёр целиком, подпись «konsept»",
+    "text": "«САЙТ» yoki «УРОК» deb yozing"
+   }
+  ],
+  "sound": "Шум воды и щётки, в конце чистый звон",
+  "caption": "Keyingi saytni qaysi kasb uchun qilay?\n\nBu konsept, narxlar misol uchun.\n\nShunday sayt kerakmi? Izohga «САЙТ» deb yozing.\nO‘zingiz o‘rganmoqchimisiz? «УРОК» deb yozing.\n\n#toshkent #biznes #sayt #gilam #it",
+  "video": "",
+  "createdAt": "2027-01-02T18:30:00Z",
+  "liked": "",
+  "order": 2
+ },
+ {
+  "id": "hovli",
+  "title": "Дом из школьной тетради",
+  "trend": "plan-to-house",
+  "color": "#25407c",
+  "image": "img/hovli.svg",
+  "length": "20 секунд",
+  "status": "idea",
+  "projectReady": false,
+  "build": "Страница, где план на листе в клетку превращается в узбекский дом с двором, тутовым деревом и айваном. По дому можно ходить прямо в браузере.",
+  "pitch": "Кривой рисунок ручкой за секунду становится домом, и зритель уже стоит во дворе.",
+  "why": "Под роликом, где план с салфетки становится домом, 1087 комментариев. Понятно риелторам, строителям и всем, кто затеял ремонт.",
+  "scenes": [
+   {
+    "time": "0–4 с",
+    "what": "Ручка рисует план в клетчатой тетради",
+    "text": "Uyni daftarda chizdim"
+   },
+   {
+    "time": "4–9 с",
+    "what": "Стены вырастают прямо из линий",
+    "text": "Endi qarang"
+   },
+   {
+    "time": "9–16 с",
+    "what": "Проход через ворота, двор и айван в гостиную",
+    "text": "Men ichkaridaman"
+   },
+   {
+    "time": "16–20 с",
+    "what": "Вид на дом сверху, подпись «konsept»",
+    "text": "«САЙТ» yoki «УРОК» deb yozing"
+   }
+  ],
+  "sound": "Скрип ручки, глухие удары стен, птицы во дворе",
+  "caption": "Daftardagi chizma uyga aylandi. Siz bu hovlida nimani o‘zgartirardingiz?\n\nBu konsept, arxitektor loyihasining o‘rnini bosmaydi.\n\nShunday sayt kerakmi? Izohga «САЙТ» deb yozing.\nO‘zingiz o‘rganmoqchimisiz? «УРОК» deb yozing.\n\n#toshkent #hovli #uy #3d #it",
+  "video": "",
+  "createdAt": "2027-01-02T18:30:00Z",
+  "liked": "",
+  "order": 3
+ },
+ {
+  "id": "uzoq-yol",
+  "title": "Игра, которую не надо скачивать",
+  "trend": "walkable-worlds",
+  "color": "#2f4a3a",
+  "image": "",
+  "length": "22 секунды",
+  "status": "idea",
+  "projectReady": true,
+  "build": "Проект уже готов: игра «Дальняя дорога». Ретроавтомобиль едет через лес, Альпы, снег, каньоны и сакуру прямо в браузере.",
+  "pitch": "Красивая дорога, а в конце выясняется, что это просто ссылка.",
+  "why": "Игра в браузере удивляет сильнее обычного сайта: похожий ролик с самурайской игрой собрал 6,3 млн просмотров. Хорошо приводит учеников.",
+  "scenes": [
+   {
+    "time": "0–3 с",
+    "what": "Машина летит по горной дороге на закате",
+    "text": "Bu o‘yinni yuklab olish shart emas"
+   },
+   {
+    "time": "3–12 с",
+    "what": "Быстрая смена краёв: снег, каньон, сакура",
+    "text": "Har burilishda yangi joy"
+   },
+   {
+    "time": "12–17 с",
+    "what": "Вид из салона, капли на стекле",
+    "text": "Hammasi brauzerda"
+   },
+   {
+    "time": "17–22 с",
+    "what": "Открывается строка адреса, потом снова дорога",
+    "text": "«УРОК» deb yozing"
+   }
+  ],
+  "sound": "Звук мотора из игры и спокойная музыка",
+  "caption": "O‘yin emas, oddiy havola. Qaysi yo‘ldan yurardingiz: qormi yoki sakura?\n\nBunday narsalarni qilishni o‘rganmoqchimisiz? «УРОК» deb yozing.\n\n#toshkent #oyin #dasturlash #3d #it",
+  "video": "",
+  "createdAt": "2027-01-02T18:30:00Z",
+  "liked": "",
+  "order": 4
+ },
+ {
+  "id": "rishton-kosa",
+  "title": "Сайт из комка глины",
+  "trend": "studio-showcase",
+  "color": "#191210",
+  "image": "img/bowl.svg",
+  "length": "14 секунд",
+  "status": "idea",
+  "projectReady": false,
+  "build": "Страница вымышленной гончарной мастерской: при прокрутке из глины вырастает чаша, по ней растекается бирюзовая глазурь, вокруг собирается магазин.",
+  "pitch": "Почти без слов: 14 секунд красоты, которую поймут и в Риштане, и за границей.",
+  "why": "Формат «студия просто показывает сайт» держится на одном красивом превращении. Узбекской керамики в нём мы пока не встречали.",
+  "scenes": [
+   {
+    "time": "0–2 с",
+    "what": "На круге вращается комок глины",
+    "text": "Saytingiz shunday qila oladimi?"
+   },
+   {
+    "time": "2–8 с",
+    "what": "Чаша растёт, сверху течёт глазурь",
+    "text": ""
+   },
+   {
+    "time": "8–11 с",
+    "what": "Вокруг чаши появляются меню и изделия",
+    "text": "Bu sayt"
+   },
+   {
+    "time": "11–14 с",
+    "what": "Готовая чаша крупно, подпись «konsept»",
+    "text": "«САЙТ» yoki «УРОК» deb yozing"
+   }
+  ],
+  "sound": "Шорох глины, капли, мягкий дойра-ритм",
+  "caption": "Loydan saytgacha 14 soniya.\n\nBu konsept, ustaxona o‘ylab topilgan.\n\nShunday sayt kerakmi? Izohga «САЙТ» deb yozing.\nO‘zingiz o‘rganmoqchimisiz? «УРОК» deb yozing.\n\n#rishton #kulolchilik #sayt #3d #it",
+  "video": "",
+  "createdAt": "2027-01-02T18:30:00Z",
+  "liked": "",
+  "order": 5
+ },
+ {
+  "id": "suyuq-kursor",
+  "title": "Потрогай экран, и он оживёт",
+  "trend": "site-effects",
+  "color": "#0b3a52",
+  "image": "img/squid.jpg",
+  "length": "12 секунд",
+  "status": "idea",
+  "projectReady": true,
+  "build": "Проект уже готов: страница «Водолаз и кальмар». Палец растапливает медного водолаза, под ним оказывается кальмар.",
+  "pitch": "Один эффект, одно движение, неожиданный герой.",
+  "why": "Подборки эффектов для сайта собирают до 1,1 млн просмотров. Ролик короткий, его пересматривают, чтобы понять, как это сделано.",
+  "scenes": [
+   {
+    "time": "0–2 с",
+    "what": "Водолаз неподвижен, палец касается экрана",
+    "text": "Bu yerga tegmang"
+   },
+   {
+    "time": "2–8 с",
+    "what": "Металл тает, под ним кальмар",
+    "text": "Aytgandim-ku"
+   },
+   {
+    "time": "8–12 с",
+    "what": "Экран полностью меняется",
+    "text": "«САЙТ» yoki «УРОК» deb yozing"
+   }
+  ],
+  "sound": "Бульканье, глухой подводный гул, один громкий удар",
+  "caption": "Barmog‘ingiz bilan tegsangiz, boshqa dunyo ochiladi. Ichida kimni ko‘rdingiz?\n\nShunday sayt kerakmi? Izohga «САЙТ» deb yozing.\nO‘zingiz o‘rganmoqchimisiz? «УРОК» deb yozing.\n\n#toshkent #sayt #dizayn #effekt #it",
+  "video": "",
+  "createdAt": "2027-01-02T18:30:00Z",
+  "liked": "",
+  "order": 6
+ },
+ {
+  "id": "al-xorazmiy",
+  "title": "От Хорезма до ИИ за 40 секунд",
+  "trend": "history-minute",
+  "color": "#0a2e5c",
+  "image": "img/xorazm.svg",
+  "length": "40 секунд",
+  "status": "idea",
+  "projectReady": false,
+  "build": "Анимация: одна золотая линия на синей плитке рисует всю историю, от слова «алгоритм» до нейросети. Факты сначала проверяем по источникам.",
+  "pitch": "Слово «алгоритм» произошло от имени аль-Хорезми. Этим роликом хочется поделиться.",
+  "why": "Большие темы за минуту сейчас на подъёме: лучший такой ролик собрал 24 млн просмотров. Преподавателю IT эта тема подходит лучше всех.",
+  "scenes": [
+   {
+    "time": "0–4 с",
+    "what": "Линия пишет имя на синей плитке",
+    "text": "«Algoritm» so‘zi Xorazmdan"
+   },
+   {
+    "time": "4–16 с",
+    "what": "Линия превращается в цифры и счёты",
+    "text": "Hammasi hisobdan boshlangan"
+   },
+   {
+    "time": "16–30 с",
+    "what": "Первый компьютер, телефон",
+    "text": "Keyin mashinalar o‘rgandi"
+   },
+   {
+    "time": "30–40 с",
+    "what": "Нейросеть складывается в узор плитки",
+    "text": "Keyingisi kim? «УРОК» deb yozing"
+   }
+  ],
+  "sound": "Дойра, которая постепенно переходит в электронный бит",
+  "caption": "Har kuni ishlatadigan «algoritm» so‘zi al-Xorazmiy nomidan kelib chiqqan. Buni bilarmidingiz?\n\nDasturlashni o‘rganmoqchimisiz? «УРОК» deb yozing.\n\n#xorazm #alxorazmiy #tarix #dasturlash #it",
+  "video": "",
+  "createdAt": "2027-01-02T18:30:00Z",
+  "liked": "",
+  "order": 7
+ },
+ {
   "id": "humo-flight",
   "title": "Humo Arena на мониторе",
   "trend": "site-on-monitor",
@@ -35,7 +322,9 @@
   "caption": "Выбираешь место, и сразу видишь лёд именно с него. Всё работает прямо в браузере, ничего не нужно устанавливать.\n\nЭто мой концепт, не официальный сайт арены.\n\nХочешь такой сайт для своего дела? Напиши «САЙТ».\nХочешь научиться делать такие? Напиши «УРОК».\n\n#ташкент #сайт #3d #it #обучение",
   "video": "videos/humo-flight.mp4",
   "createdAt": "2026-12-30T14:00:00Z",
-  "liked": ""
+  "liked": "",
+  "projectReady": true,
+  "order": 8
  },
  {
   "id": "new-building",
@@ -73,7 +362,9 @@
   "caption": "Продаёте квартиры до стройки? Напишите «САЙТ». Хочешь делать такое сам? Напиши «УРОК». Это концепт, дом придуман. #ташкент #новостройки #сайт #3d #it",
   "video": "",
   "createdAt": "2026-12-30T14:20:00Z",
-  "liked": ""
+  "liked": "",
+  "projectReady": false,
+  "order": 9
  },
  {
   "id": "restaurant-table",
@@ -111,7 +402,9 @@
   "caption": "У вас кафе или ресторан? Напишите «САЙТ». Хочешь научиться? Напиши «УРОК». Это концепт. #ташкент #ресторан #сайт #3d #it",
   "video": "",
   "createdAt": "2026-12-30T14:20:00Z",
-  "liked": ""
+  "liked": "",
+  "projectReady": false,
+  "order": 10
  },
  {
   "id": "five-steps",
@@ -144,7 +437,9 @@
   "caption": "Хочешь научиться? Напиши «УРОК», пришлю первый шаг. #ташкент #обучение #программирование #3d #it",
   "video": "",
   "createdAt": "2026-12-30T14:20:00Z",
-  "liked": ""
+  "liked": "",
+  "projectReady": true,
+  "order": 11
  },
  {
   "id": "card-no-battery",
@@ -182,7 +477,9 @@
   "caption": "Хочешь такой проект? Напиши «САЙТ». Хочешь научиться? Напиши «УРОК». Карта без батарейки, а платит за секунду. Что разобрать следующим? #технологии #it #обучение #ии #ташкент",
   "video": "",
   "createdAt": "2026-12-30T14:00:00Z",
-  "liked": ""
+  "liked": "",
+  "projectReady": false,
+  "order": 12
  },
  {
   "id": "pc-teardown",
@@ -220,7 +517,9 @@
   "caption": "Хочешь такой проект? Напиши «САЙТ». Хочешь научиться? Напиши «УРОК». Разобрал компьютер без отвёртки. Какую деталь объяснить? #компьютер #it #3d #обучение #ии",
   "video": "",
   "createdAt": "2026-12-30T14:00:00Z",
-  "liked": ""
+  "liked": "",
+  "projectReady": false,
+  "order": 13
  },
  {
   "id": "tashkent-zoom",
@@ -258,7 +557,9 @@
   "caption": "Хочешь такой проект? Напиши «САЙТ». Хочешь научиться? Напиши «УРОК». Два города в одном кадре. Какой зум сделать дальше? #ташкент #технологии #ии #3d #наука",
   "video": "",
   "createdAt": "2026-12-30T14:00:00Z",
-  "liked": ""
+  "liked": "",
+  "projectReady": false,
+  "order": 14
  },
  {
   "id": "code-town",
@@ -296,7 +597,9 @@
   "caption": "Хочешь такой проект? Напиши «САЙТ». Хочешь научиться? Напиши «УРОК». Одна скобка, и города нет. Снимать вторую серию? #программирование #юмор #it #анимация #ии",
   "video": "",
   "createdAt": "2026-12-30T14:00:00Z",
-  "liked": ""
+  "liked": "",
+  "projectReady": false,
+  "order": 15
  },
  {
   "id": "year-2026",
@@ -305,7 +608,7 @@
   "color": "#a33b12",
   "image": "img/strings.jpg",
   "length": "около 20 секунд",
-  "status": "idea",
+  "status": "hidden",
   "pitch": "Итоги года карточками: 3D-арена, струны из воздуха, сайт преподавателя и другие ваши проекты.",
   "why": "Итоги года смотрят и пересылают сейчас, после праздников они уже не сработают.",
   "scenes": [
@@ -329,6 +632,8 @@
   "caption": "Хочешь такой проект? Напиши «САЙТ». Хочешь научиться? Напиши «УРОК». Мой год с ИИ за 20 секунд. Что создать в 2027? #итогигода #ии #программирование #ташкент #it",
   "video": "",
   "createdAt": "2026-12-30T14:00:00Z",
-  "liked": ""
+  "liked": "",
+  "projectReady": false,
+  "order": 16
  }
 ]

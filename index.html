@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Радар трендов</title>
-<meta name="description" content="Видео, которые сейчас набирают просмотры в Instagram, TikTok и X: смотрите прямо здесь, узнавайте, почему они выстрелили, и берите готовый промпт.">
+<meta name="description" content="План рилсов: что создать, как превратить это в видео и какой текст поставить. Идеи взяты из роликов, которые сейчас набирают просмотры.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0f11">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
@@ -80,6 +80,9 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:non
 @media(min-width:800px){.offer{grid-template-columns:340px minmax(0,1fr);gap:52px}}
 .scenes{list-style:none;padding:0;gap:0}.scenes li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.scenes span{display:block}
 .log div{padding:12px 0;border-top:1px solid var(--line)}
+.next{background:var(--c);margin-top:14px;padding-block:24px 28px}.nin{display:grid;gap:22px;max-width:1100px;margin:auto}.nin .poster{width:min(190px,52vw);min-height:0;text-align:left}.nin h2{font-size:clamp(34px,6vw,60px);line-height:1.02;margin:6px 0 12px}.nin p{max-width:52ch}.lead{font-weight:600}.fact{margin-top:10px;font-weight:600}.nin .acts{padding-bottom:0}.nin .two{box-shadow:inset 0 0 0 1.5px #fff}
+@media(min-width:720px){.nin{grid-template-columns:270px 1fr;gap:48px;align-items:center}.nin .poster{width:270px}}
+.sec{padding-top:30px}.sec h2{font-size:26px;margin-bottom:6px}.sec .grid{padding-bottom:0}.tile strong{font-weight:600;line-height:1.25}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -94,10 +97,10 @@ const $=i=>document.getElementById(i),app=$('app');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arr=v=>Array.isArray(v)?v:[];
 const link=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t||u)}</a>`:esc(t||'');
-const TABS=[['clients','Тренды'],['liked','Понравилось'],['reels','Мои рилсы'],['log','Источники']];
+const TABS=[['reels','Идеи'],['clients','Тренды'],['liked','Понравилось'],['log','Источники']];
 const NET=[['clients','Клиенты'],['now','Все'],['instagram','Instagram'],['tiktok','TikTok'],['x','X']],REPO='Yousuf-kh/radar-trendov',OWNER='yousuf-kh';
-let data=null,offers=[],issues=[],fail='',last='now';
-const KEY='radar-local',mine={reels:{},marks:{}};
+let data=null,offers=[],issues=[],fail='',last='reels';
+const KEY='radar-local',mine={reels:{},marks:{},skip:{}};
 try{Object.assign(mine,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine));return true}catch(e){return false}};
 const ago=s=>{const t=Date.parse(s);if(!t)return'';const m=Math.max(0,Math.round((Date.now()-t)/6e4));if(m<2)return'только что';if(m<60)return m+' мин назад';if(m<1440)return Math.round(m/60)+' ч назад';return new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})};
@@ -138,12 +141,16 @@ const likeIssue=r=>issueUrl('Понравилось: '+(r.note||'видео').sl
 const same=(a,b)=>{const x=embed(a),y=embed(b);return x&&y?x.src===y.src:a===b};
 const likes=()=>{const l=issues.filter(i=>/^Понравилось/.test(i.title)).map(i=>({n:i.number,url:(i.body||'').match(/https:\/\/\S+/)?.[0]||'',note:(i.body||'').replace(/https:\/\/\S+/,'').trim(),addedAt:i.created_at}));
   for(const[id,r]of Object.entries(mine.reels))if(!l.some(x=>x.url&&same(x.url,r.url)))l.push({...r,id});return l.sort((a,b)=>String(b.addedAt).localeCompare(String(a.addedAt)))};
-const asked=o=>issues.some(i=>i.title.startsWith('Создать видео: '+o.id));
 const I={clients:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',liked:'<path d="M12 20s-7.5-4.6-9-9.2C2 7.300 4.300 4.500 7.300 4.500c2 0 3.600 1 4.700 2.700 1.100-1.700 2.700-2.700 4.700-2.700 3 0 5.300 2.800 4.300 6.300C19.500 15.400 12 20 12 20z"/>',reels:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.500l6 3.500-6 3.500z"/>',log:'<circle cx="11" cy="11" r="7"/><path d="M20.500 20.500L16 16"/>',next:'<path d="M12 4v15M5.500 12.500L12 19l6.500-6.500"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
-const ST={idea:'Идея',making:'Делаю видео',ready:'Видео готово',error:'Не получилось'};
-const status=o=>o.video?'ready':o.status==='making'||o.status==='error'?o.status:asked(o)?'queue':'idea';
-const stText=o=>({queue:'В очереди'})[status(o)]||ST[status(o)];
+const ST={idea:'Идея',making:'Делаю видео',ready:'Видео готово',error:'Не получилось',published:'Опубликовано'};
+const status=o=>o.status==='published'?'published':o.video?'ready':o.status==='making'||o.status==='error'?o.status:'idea';
+const stText=o=>status(o)==='idea'?(o.projectReady?'Проект готов, нужно видео':'Создаём с нуля'):ST[status(o)];
+/* Очередь идей: порядок задаёт Claude, пропущенные прячет сам владелец */
+const plan=()=>offers.filter(o=>o.status!=='hidden').sort((a,b)=>(a.order??99)-(b.order??99));
+const queue=()=>plan().filter(o=>!['ready','published'].includes(status(o))&&!mine.skip[o.id]);
+const q=s=>/«/.test(s)?s:`«${s}»`;
+const task=o=>`Делаем рилс «${o.title}» (идея ${o.id} с сайта Радар трендов).\n\n`+(o.projectReady&&o.build?o.build:`Сначала создай проект. ${o.build||o.pitch}`)+`\n\nПотом сделай готовое вертикальное видео 9:16, ${o.length}, по сценарию:\n`+arr(o.scenes).map(x=>`${x.time}: ${x.what}${x.text?`. Титр: ${q(x.text)}`:''}`).join('\n')+`\n\nЗвук: ${o.sound}.\nТитры на узбекском. Снимать на камеру я не буду. Сначала покажи мне кадры, после моего согласия собери MP4 и добавь видео на сайт.`;
 const box=(h,t)=>`<div class="prompt"><h3>${h}</h3><pre id="ptext">${esc(t)}</pre><button class="btn red" data-copy>Скопировать</button></div>`;
 const back='<div class="acts pad"><button class="btn two" data-back>Назад</button></div>';
 
@@ -156,18 +163,28 @@ function detail(t){
 }
 const bigH=(t,p)=>`<div class="pad"><h2 style="font-size:32px;padding-top:12px">${t}</h2><p style="margin-top:8px;max-width:62ch">${p}</p></div>`;
 function likedView(){
-  return bigH('Понравилось','Скопируйте ссылку в Instagram и вставьте сюда. Claude посмотрит ролик и придумает вашу версию во вкладке «Мои рилсы».')+`<div class="pad"><form id="rf"><label for="rurl">Ссылка на видео<input id="rurl" type="url" inputmode="url" autocomplete="off" placeholder="https://www.instagram.com/reel/…"></label><label for="rnote">Что понравилось, если хотите уточнить<textarea id="rnote" placeholder="Например: как предмет разбирается на детали"></textarea></label><div><button class="btn red">Добавить</button></div><p class="soft" id="rmsg" role="status">Подходят ссылки Instagram, TikTok, X и YouTube.</p></form></div>
+  return bigH('Понравилось','Скопируйте ссылку в Instagram и вставьте сюда. Claude посмотрит ролик и придумает вашу версию во вкладке «Идеи».')+`<div class="pad"><form id="rf"><label for="rurl">Ссылка на видео<input id="rurl" type="url" inputmode="url" autocomplete="off" placeholder="https://www.instagram.com/reel/…"></label><label for="rnote">Что понравилось, если хотите уточнить<textarea id="rnote" placeholder="Например: как предмет разбирается на детали"></textarea></label><div><button class="btn red">Добавить</button></div><p class="soft" id="rmsg" role="status">Подходят ссылки Instagram, TikTok, X и YouTube.</p></form></div>
   ${likes().map(r=>{const e=embed(r.url),of=offers.find(o=>r.n&&String(o.liked)===String(r.n));return`<section class="trend"><div class="head pad"><div><span class="tag"><b>${of?'Идея готова':r.n?'Отправлено Claude':'Ещё не отправлено'}</b> · ${esc(ago(r.addedAt))}</span><h2 style="font-size:24px">${esc(r.note||'Без описания')}</h2></div>${of?`<button class="btn red" data-go="v-${esc(of.id)}">Посмотреть идею</button>`:r.n?'':`<a class="btn red" target="_blank" rel="noopener" href="${esc(likeIssue(r))}">Отправить Claude</a>`}</div>${e?`<div class="row pad">${fig({url:r.url,e,title:''})}</div>`:`<p class="pad" style="padding-top:12px">${link(r.url,'Открыть видео')}</p>`}${r.n?'':`<div class="acts pad"><button class="btn two" data-del="${esc(r.id)}">Удалить</button></div>`}</section>`}).join('')}`;
 }
-const poster=o=>o.video?`<video src="${esc(o.video)}" playsinline muted loop autoplay></video>`:`${o.image?`<img src="${esc(o.image)}" alt="" loading="lazy">`:''}<b>${esc(o.title)}</b>`;
-const offersView=()=>bigH('Мои рилсы','Готовые идеи под ваш блог. Нажмите на любую: внутри сценарий по секундам и кнопка, чтобы создать видео.')+`<div class="grid pad">${offers.map(o=>`<button class="tile" data-go="v-${esc(o.id)}"><span class="poster" style="background:${/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#26323a'}">${poster(o)}</span>${o.video?`<strong>${esc(o.title)}</strong>`:''}<span class="soft">${esc(stText(o))} · ${esc(o.length)}</span></button>`).join('')||'<p class="empty">Идеи появятся после ближайшей проверки.</p>'}</div>`;
+const bg=o=>/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#26323a';
+const poster=(o,t=1)=>`${o.image?`<img src="${esc(o.image)}" alt="" loading="lazy">`:''}${t?`<b>${esc(o.title)}</b>`:''}`;
+const tile=o=>`<button class="tile" data-go="v-${esc(o.id)}"><span class="poster" style="background:${bg(o)}">${poster(o,!o.image)}</span>${o.image?`<strong>${esc(o.title)}</strong>`:''}<span class="soft">${esc(stText(o))}, ${esc(o.length)}</span></button>`;
+const grid=(t,p,l)=>l.length?`<section class="pad sec"><h2>${t}</h2><p class="soft">${p}</p><div class="grid">${l.map(tile).join('')}</div></section>`:'';
+function offersView(){
+  const q=queue(),o=q[0],done=plan().filter(x=>['ready','published'].includes(status(x))),n=plan().filter(x=>mine.skip[x.id]).length;
+  return(o?`<section class="next" style="--c:${bg(o)}"><div class="pad nin"><button class="poster" data-go="v-${esc(o.id)}" aria-label="Открыть план: ${esc(o.title)}" style="background:${bg(o)}">${poster(o,!o.image)}</button><div><p class="lead">Снимаем следующим</p><h2>${esc(o.title)}</h2><p>${esc(o.pitch)}</p><p class="fact">${esc(stText(o))}, ${esc(o.length)}</p><div class="acts"><button class="btn red" data-go="v-${esc(o.id)}">Открыть план</button><button class="btn two" data-skip="${esc(o.id)}">Другая идея</button></div></div></div></section>`:`<p class="empty" style="margin:16px">${data?'Идеи закончились. Верните пропущенные или дождитесь новых.':'Загружаю идеи…'}</p>`)
+  +grid('Дальше в очереди','Порядок выбирает Claude: сначала то, что быстрее сделать и что скорее приведёт заказы.',q.slice(1))+grid('Готовые видео','Можно скачать и публиковать.',done)
+  +(n?`<div class="acts pad"><button class="btn two" data-unskip>Вернуть пропущенные: ${n}</button></div>`:'');
+}
 function offerView(o){
   const s=status(o),t=arr(data?.trends).find(x=>x.id===o.trend),like=likes().find(r=>r.n&&String(r.n)===String(o.liked));
-  const act={idea:`<a class="btn red" target="_blank" rel="noopener" href="${esc(issueUrl('Создать видео: '+o.id,`Сделай видео «${o.title}».\n\nПожелания: `))}">Создать видео</a><p class="soft">Откроется GitHub с готовой заявкой. Нажмите там зелёную кнопку Create.</p>`,queue:'<p>Заявка принята. Видео появится на этой странице, когда будет готово.</p>',making:'<p>Видео сейчас делается и появится на этой странице.</p>',ready:`<a class="btn red" href="${esc(o.video)}" download>Скачать видео</a>`,error:`<p>${esc(o.error||'Видео не получилось сделать.')}</p>`}[s];
-  return back+`<div class="offer pad"><div class="poster big" style="background:${/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#26323a'}">${o.video?`<video src="${esc(o.video)}" controls playsinline></video>`:poster(o)}</div><div><span class="tag"><b>${esc(stText(o))}</b> · ${esc(o.length)}</span><h2 style="font-size:clamp(30px,5vw,46px)">${esc(o.title)}</h2><p style="margin-top:12px;max-width:60ch">${esc(o.pitch)}</p><div class="acts" style="flex-direction:column;align-items:flex-start">${act}</div>
-  <h3>Что будет в видео</h3><ol class="scenes">${arr(o.scenes).map(x=>`<li><b>${esc(x.time)}</b><div>${esc(x.what)}${x.text?`<span class="soft">Титр: «${esc(x.text)}»</span>`:''}</div></li>`).join('')}</ol>
-  <h3>Почему может залететь</h3><p>${esc(o.why)}</p><h3>Звук</h3><p>${esc(o.sound)}</p><h3>Подпись к посту</h3><p id="ptext">${esc(o.caption)}</p><div class="acts"><button class="btn two" data-copy>Скопировать подпись</button></div></div></div>
-  ${like&&embed(like.url)?`<div class="trend"><div class="pad"><h3>Видео, которое вам понравилось</h3></div><div class="row pad">${fig({url:like.url,e:embed(like.url),title:''})}</div></div>`:t&&vids(t).length?`<div class="trend"><div class="pad"><h3>На что похоже</h3></div>${rowOf(t)}</div>`:''}`;
+  const start=`<button class="btn red" data-task="${esc(o.id)}">Скопировать задание</button><p class="soft">Вставьте его в чат с Claude, и он начнёт работу.</p>`;
+  const act={idea:start,making:'<p>Видео сейчас делается и появится на этой странице.</p>',error:`<p>${esc(o.error||'Видео не получилось сделать.')}</p>${start}`}[s]||`<a class="btn red" href="${esc(o.video)}" download>Скачать видео</a>`;
+  return back+`<div class="offer pad"><div><div class="poster big" style="background:${bg(o)}">${o.video?`<video src="${esc(o.video)}"${o.image?` poster="${esc(o.image)}"`:''} preload="none" controls playsinline></video>`:poster(o,!o.image)}</div></div><div><span class="tag"><b>${esc(stText(o))}</b>, ${esc(o.length)}</span><h2 style="font-size:clamp(30px,5vw,46px)">${esc(o.title)}</h2><p style="margin-top:12px;max-width:60ch">${esc(o.pitch)}</p><div class="acts" style="flex-direction:column;align-items:flex-start">${act}</div>
+  ${o.build?`<h3>Что создаём</h3><p>${esc(o.build)}</p>`:''}
+  <h3>Как это станет рилсом</h3><ol class="scenes">${arr(o.scenes).map(x=>`<li><b>${esc(x.time)}</b><div>${esc(x.what)}${x.text?`<span class="soft">Титр: ${esc(q(x.text))}</span>`:''}</div></li>`).join('')}</ol>
+  <h3>Звук</h3><p>${esc(o.sound)}</p><h3>Почему может залететь</h3><p>${esc(o.why)}</p><h3>Текст к публикации</h3><p id="ptext" style="white-space:pre-line">${esc(o.caption)}</p><div class="acts"><button class="btn two" data-copy>Скопировать текст</button></div></div></div>
+  ${like&&embed(like.url)?`<div class="trend"><div class="pad"><h3>Видео, которое вам понравилось</h3></div><div class="row pad">${fig({url:like.url,e:embed(like.url),title:''})}</div></div>`:t&&vids(t).length?`<div class="trend"><div class="pad"><h3>Ролики, на которых основана идея</h3></div>${rowOf(t)}</div>`:''}`;
 }
 const logView=()=>`<div class="pad"><h2 style="font-size:32px;padding-top:12px">Как отслеживаю</h2><p style="margin-top:8px;max-width:62ch">${esc(data?.meta?.note)}</p><div class="cols"><div class="log"><h3>Источники</h3>${arr(data?.meta?.sources).map(s=>`<div><strong>${link(s.url,s.title)}</strong><br><span class="soft">${esc(s.what)}</span></div>`).join('')}</div><div class="log"><h3>Последние проверки</h3>${arr(data?.scans).map(s=>`<div><strong>${esc(new Date(s.at).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}</strong><br><span class="soft">${esc(s.text)}</span></div>`).join('')}</div></div></div>`;
 
@@ -218,7 +235,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&F&&F.cur>=
 
 function render(){
   F=null;
-  const h=location.hash.slice(1)||'clients',m=h.match(/^([tv])-(.+)$/),net=['clients','instagram','tiktok','x'].includes(h)?h:'',tab=m?null:TABS.some(x=>x[0]===h)&&h!=='clients'?h:'now';if(tab)last=net||tab;const cur=(tab||(m[1]==='v'?'reels':'now')).replace(/^now$/,'clients');
+  const h=location.hash.slice(1)||'reels',m=h.match(/^([tv])-(.+)$/),net=['clients','instagram','tiktok','x'].includes(h)?h:'',tab=m?null:TABS.some(x=>x[0]===h)&&h!=='clients'?h:'now';if(tab)last=net||tab;const cur=(tab||(m[1]==='v'?'reels':'now')).replace(/^now$/,'clients');
   $('tabs').innerHTML=TABS.map(([k,n])=>`<button data-go="${k}" aria-current="${k===cur}">${svg(k)}${n}</button>`).join('');
   document.body.classList.toggle('on-feed',tab==='now'&&!!data);
   $('when').textContent=fail||(data?'Обновлено '+ago(data.meta?.lastScan):'Загружаю…');
@@ -242,6 +259,8 @@ document.addEventListener('click',e=>{
   if('next'in d)step(1);
   else if(d.sound){sound=!sound;const i=+d.sound;label(i);tt(i,sound?'unMute':'mute');tt(i,'play')}
   else if(d.like&&F){const{v,t}=F.l[+d.like],id=Object.keys(mine.reels).find(k=>same(mine.reels[k].url,v.url));if(id)delete mine.reels[id];else if(!liked(v.url))mine.reels['r'+Date.now().toString(36)]={url:v.url,note:v.title||t.title,addedAt:new Date().toISOString()};save();b.setAttribute('aria-pressed',liked(v.url))}
+  else if(d.task){const o=offers.find(x=>x.id===d.task);if(o)copy(b,task(o))}
+  else if(d.skip){mine.skip[d.skip]=1;save();render();scrollTo(0,0)}else if('unskip'in d){mine.skip={};save();render();scrollTo(0,0)}
   else if(d.go)go(d.go);else if('back'in d)go(last);else if('copy'in d)copy(b,$('ptext').textContent);
   else if(d.del){if(!b._s){b._s=1;b.textContent='Точно удалить?';return}delete mine.reels[d.del];save();render()}
 });
